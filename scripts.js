@@ -18,8 +18,19 @@ let firstNumber = "";
 let secondNumber = "";
 let operator = "";
 
+function operateNumbers(firstNumber, operator, secondNumber) {
+    if (operator === "+") {
+        return addNumbers(firstNumber, secondNumber);
+    } else if (operator === "-") {
+        return subtractNumbers(firstNumber, secondNumber);
+    }else if (operator === "*") {
+        return multiplyNumbers(firstNumber, secondNumber);
+    }else if (operator === "/") {
+        return divideNumbers(firstNumber, secondNumber);
+    }
+}
 
-console.log(addNumbers(4, 6));
-console.log(subtractNumbers(7, 3));
-console.log(multiplyNumbers(5, 8));
-console.log(divideNumbers(9, 3));
+console.log(operateNumbers(2, "+", 3));
+console.log(operateNumbers(7, "-", 1));
+console.log(operateNumbers(4, "*", 6));
+console.log(operateNumbers(9, "/", 3));
