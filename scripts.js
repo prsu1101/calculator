@@ -20,13 +20,13 @@ let operator = "";
 let currentInput = "";
 
 function operateNumbers(num1, op, num2) {
-    if (operator === "+") {
+    if (op === "+") {
         return addNumbers(num1, num2);
-    } else if (operator === "-") {
+    } else if (op === "-") {
         return subtractNumbers(num1, num2);
-    }else if (operator === "*") {
+    }else if (op === "*") {
         return multiplyNumbers(num1, num2);
-    }else if (operator === "/") {
+    }else if (op === "/") {
         return divideNumbers(num1, num2);
     }
 }
@@ -48,8 +48,10 @@ const clearButton = document.querySelector("#clear");
 
 operatorButtons.forEach((button) => {
     button.addEventListener("click", () => {
+        if (currentInput === "") return;
         const clickedOperator = button.textContent;
         firstNumber = currentInput;
+        operator = clickedOperator;
         display.textContent = button.textContent;
         currentInput = "";
     })
@@ -61,8 +63,14 @@ clearButton.addEventListener("click", () =>{
 })
 
 equalsButton.addEventListener("click", () => {
-    const clickedEquals = equalsButton.textContent;
+    if (firstNumber === "" || operator === "" || currentInput === "")return;
+
     secondNumber = currentInput;
-    console.log(secondNumber)
-})
+    const result = operateNumbers(Number(firstNumber), operator, Number(secondNumber));
+
+    display.textContent = result;
+    currentInput = String (result);
+    firstNumber = "";
+    operator = "";
+});
 
