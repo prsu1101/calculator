@@ -51,6 +51,7 @@ operatorButtons.forEach((button) => {
         if (currentInput === "") return;
         const clickedOperator = button.textContent;
 
+        //check if full pair exists and chain calculation can be done 
         if (firstNumber !== "" && operator !== "" && currentInput !== ""){
             const result = operateNumbers(Number(firstNumber), operator, Number(currentInput));
             display.textContent = result;
