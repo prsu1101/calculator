@@ -44,6 +44,7 @@ const operatorButtons = document.querySelectorAll(".operator");
 const equalsButton = document.querySelector("#equals");
 const clearButton = document.querySelector("#clear");
 const decimalButton = document.querySelector("#decimal");
+const backspaceButton = document.querySelector("#backspace")
 
 digitButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -135,3 +136,15 @@ decimalButton.addEventListener("click", () => {
     display.textContent = currentInput;
     decimalButton.disabled = true;
 })
+
+backspaceButton.addEventListener("click", () => {
+    if (shouldResetScreen || currentInput === "") return;
+
+    currentInput = currentInput.slice(0,-1);
+
+    if (!currentInput.includes(".")) {
+        decimalButton.disabled = false;
+    }
+
+    display.textContent = currentInput === "" ? "0": currentInput;
+});
