@@ -50,9 +50,15 @@ operatorButtons.forEach((button) => {
     button.addEventListener("click", () => {
         if (currentInput === "") return;
         const clickedOperator = button.textContent;
-        firstNumber = currentInput;
+
+        if (firstNumber !== "" && operator !== "" && currentInput !== ""){
+            const result = operateNumbers(Number(firstNumber), operator, Number(currentInput));
+            display.textContent = result;
+            firstNumber = String(result)
+        }else {
+            firstNumber = currentInput
+        }
         operator = clickedOperator;
-        display.textContent = button.textContent;
         currentInput = "";
     })
 })
