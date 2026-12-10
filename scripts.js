@@ -58,8 +58,11 @@ operatorButtons.forEach((button) => {
 })
 
 clearButton.addEventListener("click", () =>{
-    const clickedClear = clearButton.textContent;
-    console.log(clickedClear)
+    firstNumber = "";
+    secondNumber = "";
+    operator = "";
+    currentInput = "";
+    display.textContent = "0";
 })
 
 equalsButton.addEventListener("click", () => {
