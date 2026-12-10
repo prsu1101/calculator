@@ -11,13 +11,20 @@ function multiplyNumbers(a, b) {
 }
 
 function divideNumbers(a, b) {
+    if (b === 0) return "You wasted water by trying to divide by 0 someone somewhere died of thirst, Thank you!!!"
     return a / b;
+}
+
+function roundResult(number) {
+    if (typeof number !== "number") return number;
+    return Math.round(number * 10000)/ 10000;
 }
 
 let firstNumber = "";
 let secondNumber = "";
 let operator = "";
 let currentInput = "";
+let shouldResetScreen = false;
 
 function operateNumbers(num1, op, num2) {
     if (op === "+") {
@@ -33,18 +40,22 @@ function operateNumbers(num1, op, num2) {
 
 const digitButtons = document.querySelectorAll(".digit");
 const display = document.querySelector("#display");
+const operatorButtons = document.querySelectorAll(".operator");
+const equalsButton = document.querySelector("#equals");
+const clearButton = document.querySelector("#clear");
+const decimalButton = document.querySelector("#decimal");
 
 digitButtons.forEach((button) => {
     button.addEventListener("click", () => {
+        if (shouldResetScreen) {
+            currentInput = "";
+            shouldResetScreen = false;
+    }
         const clickedDigit = button.textContent;
         currentInput += clickedDigit;
         display.textContent = currentInput;
     });
 });
-
-const operatorButtons = document.querySelectorAll(".operator");
-const equalsButton = document.querySelector("#equals");
-const clearButton = document.querySelector("#clear");
 
 operatorButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -53,8 +64,17 @@ operatorButtons.forEach((button) => {
 
         //check if full pair exists and chain calculation can be done 
         if (firstNumber !== "" && operator !== "" && currentInput !== ""){
-            const result = operateNumbers(Number(firstNumber), operator, Number(currentInput));
+            const result = roundResult(operateNumbers(Number(firstNumber), operator, Number(currentInput)));
             display.textContent = result;
+
+            if (typeof result === "string") {
+                currentInput = "";
+                firstNumber = "";      
+                operator = "";
+                shouldResetScreen = true;
+                return;
+            } 
+
             firstNumber = String(result)
         }else {
             firstNumber = currentInput
@@ -70,17 +90,44 @@ clearButton.addEventListener("click", () =>{
     operator = "";
     currentInput = "";
     display.textContent = "0";
+    shouldResetScreen = false;
 })
 
 equalsButton.addEventListener("click", () => {
     if (firstNumber === "" || operator === "" || currentInput === "")return;
 
     secondNumber = currentInput;
-    const result = operateNumbers(Number(firstNumber), operator, Number(secondNumber));
+    const result = roundResult(operateNumbers(Number(firstNumber), operator, Number(secondNumber)));
 
     display.textContent = result;
+
+    if (typeof result === "string") {
+        currentInput = "";
+        firstNumber = ""; 
+        operator = "";
+        shouldResetScreen = true;
+        return;
+    } 
     currentInput = String (result);
     firstNumber = "";
     operator = "";
+    shouldResetScreen = true;
 });
 
+
+decimalButton.addEventListener("click", () => {
+    if (shouldResetScreen) {
+        currentInput = "";
+        shouldResetScreen = false;
+    }
+
+    if (currentInput.includes(".")) return;
+
+    if (currentInput === "") {
+        currentInput = "0.";
+    } else {
+        currentInput += ".";
+    }
+
+    display.textContent = currentInput;
+})
