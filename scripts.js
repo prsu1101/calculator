@@ -81,6 +81,7 @@ operatorButtons.forEach((button) => {
         }
         operator = clickedOperator;
         currentInput = "";
+        decimalButton.disabled = false;
     })
 })
 
@@ -91,6 +92,7 @@ clearButton.addEventListener("click", () =>{
     currentInput = "";
     display.textContent = "0";
     shouldResetScreen = false;
+    decimalButton.disabled = false;
 })
 
 equalsButton.addEventListener("click", () => {
@@ -112,6 +114,7 @@ equalsButton.addEventListener("click", () => {
     firstNumber = "";
     operator = "";
     shouldResetScreen = true;
+    decimalButton.disabled = false;
 });
 
 
@@ -130,4 +133,5 @@ decimalButton.addEventListener("click", () => {
     }
 
     display.textContent = currentInput;
+    decimalButton.disabled = true;
 })
