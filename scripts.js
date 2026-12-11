@@ -46,6 +46,7 @@ const clearButton = document.querySelector("#clear");
 const decimalButton = document.querySelector("#decimal");
 const backspaceButton = document.querySelector("#backspace")
 
+//buttons for digits 0-9
 digitButtons.forEach((button) => {
     button.addEventListener("click", () => {
         if (shouldResetScreen) {
@@ -58,6 +59,7 @@ digitButtons.forEach((button) => {
     });
 });
 
+//buttons for operator buttons +, -, *, /
 operatorButtons.forEach((button) => {
     button.addEventListener("click", () => {
         if (currentInput === "") return;
@@ -86,39 +88,7 @@ operatorButtons.forEach((button) => {
     })
 })
 
-clearButton.addEventListener("click", () =>{
-    firstNumber = "";
-    secondNumber = "";
-    operator = "";
-    currentInput = "";
-    display.textContent = "0";
-    shouldResetScreen = false;
-    decimalButton.disabled = false;
-})
-
-equalsButton.addEventListener("click", () => {
-    if (firstNumber === "" || operator === "" || currentInput === "")return;
-
-    secondNumber = currentInput;
-    const result = roundResult(operateNumbers(Number(firstNumber), operator, Number(secondNumber)));
-
-    display.textContent = result;
-
-    if (typeof result === "string") {
-        currentInput = "";
-        firstNumber = ""; 
-        operator = "";
-        shouldResetScreen = true;
-        return;
-    } 
-    currentInput = String (result);
-    firstNumber = "";
-    operator = "";
-    shouldResetScreen = true;
-    decimalButton.disabled = false;
-});
-
-
+//button add decimal
 decimalButton.addEventListener("click", () => {
     if (shouldResetScreen) {
         currentInput = "";
@@ -137,6 +107,7 @@ decimalButton.addEventListener("click", () => {
     decimalButton.disabled = true;
 })
 
+// button backspace clears one digit 
 backspaceButton.addEventListener("click", () => {
     if (shouldResetScreen || currentInput === "") return;
 
@@ -147,4 +118,83 @@ backspaceButton.addEventListener("click", () => {
     }
 
     display.textContent = currentInput === "" ? "0": currentInput;
+});
+
+//button clear everything
+clearButton.addEventListener("click", () =>{
+    firstNumber = "";
+    secondNumber = "";
+    operator = "";
+    currentInput = "";
+    display.textContent = "0";
+    shouldResetScreen = false;
+    decimalButton.disabled = false;
+})
+
+// button equals complete operations
+equalsButton.addEventListener("click", () => {
+    if (firstNumber === "" || operator === "" || currentInput === "")return;
+
+    secondNumber = currentInput;
+    const result = roundResult(operateNumbers(Number(firstNumber), operator, Number(secondNumber)));
+
+    display.textContent = result;
+
+    // if divided by 0 and string error string is returned refreshes variable 
+    if (typeof result === "string") {
+        currentInput = "";
+        firstNumber = ""; 
+        operator = "";
+        shouldResetScreen = true;
+        decimalButton.disabled = false;
+        return;
+    } 
+    currentInput = String (result);
+    firstNumber = "";
+    operator = "";
+    shouldResetScreen = true;
+    decimalButton.disabled = false;
+});
+
+//keyboard entry
+document.addEventListener("keydown", (event) => {
+    const key = event.key;
+
+    // finds digit key stroke, triggers associated digit button click
+    if (key>= "0" && key <= "9") {
+        const matchingDigit = Array.from(digitButtons).find(
+        (btn) => btn.textContent === key
+    );
+    if (matchingDigit) matchingDigit.click();
+    }
+    
+    // finds associated operator key, triggers associated operator button click
+    if (key ==="+" || key === "-" || key === "*" || key ==="/") {
+        if (key === "/") event.preventDefault(); // Prevents Firefox quick Find bar
+        const matchingOperator = Array.from(operatorButtons).find(
+            (btn) => btn.textContent === key
+        );
+        if (matchingOperator) matchingOperator.click();
+    }
+
+    //click decimal
+    if (key === ".") {
+        decimalButton.click();
+    }
+
+    // click equals
+    if (key === "=" || key ==="Enter") {
+        event.preventDefault();
+        equalsButton.click();
+    }
+
+    // click backspace
+    if ( key === "Backspace") {
+        backspaceButton.click();
+    }
+
+    //click clear button
+    if (key === "Escape") {
+        clearButton.click();
+    }
 });
