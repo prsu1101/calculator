@@ -147,6 +147,7 @@ equalsButton.addEventListener("click", () => {
         operator = "";
         shouldResetScreen = true;
         decimalButton.disabled = false;
+        display.style.color = "red";
         return;
     } 
     currentInput = String (result);
@@ -197,4 +198,4 @@ document.addEventListener("keydown", (event) => {
     if (key === "Escape") {
         clearButton.click();
     }
-});
+}); 
