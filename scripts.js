@@ -51,6 +51,7 @@ digitButtons.forEach((button) => {
     button.addEventListener("click", () => {
         if (shouldResetScreen) {
             currentInput = "";
+            display.style.color = "";
             shouldResetScreen = false;
     }
         const clickedDigit = button.textContent;
@@ -127,6 +128,7 @@ clearButton.addEventListener("click", () =>{
     operator = "";
     currentInput = "";
     display.textContent = "0";
+    display.style.color = "";
     shouldResetScreen = false;
     decimalButton.disabled = false;
 })
